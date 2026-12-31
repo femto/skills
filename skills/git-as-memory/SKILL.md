@@ -1,6 +1,6 @@
 ---
 name: git-as-memory
-description: Git-backed memory policy and CLI workflow for OpenClaw, Hermes, Claude Code, Codex, and other agents. Use when an agent should remember durable user preferences, project decisions, conventions, lessons learned, or query/audit Git-native memory with gam.
+description: Git-backed memory policy and CLI workflow for OpenClaw, Hermes, Claude Code, Codex, and other agents. Use when an agent should remember durable user preferences, project decisions, conventions, lessons learned, query/audit Git-native memory with gam, or delete a memory when the user explicitly asks.
 ---
 
 # Git as Memory
@@ -28,12 +28,6 @@ If missing, install one of (use 0.1.3 or later):
 ```bash
 npm install -g git-as-memory
 pip install git-as-memory
-```
-
-On macOS or Linux, the standalone installer puts `gam` on `PATH`. It uses `uv tool`, `pipx`, a private Python venv, or `npm -g`, whichever it finds first. If the install directory is not on `PATH`, it appends an `export PATH=...` line to the shell rc file. Ask the user before running it, or set `GAM_NO_MODIFY_PATH=1` so it only prints that line:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/femto/git-as-memory/main/install.sh | bash
 ```
 
 This skill writes `gam`. Without a global install, pick one entry point and substitute it for `gam` in every command:
@@ -213,7 +207,7 @@ git -C /path/to/repo ls-tree -r --name-only refs/git-as-memory/memory/v1
 
 ### Delete
 
-Prefer soft delete:
+Delete only when the user explicitly asks to forget or remove a memory. Prefer soft delete, which keeps the record and its history:
 
 ```bash
 gam delete user-preference-concise-answers --type entity --repo /path/to/repo
